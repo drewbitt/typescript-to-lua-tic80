@@ -195,8 +195,8 @@ importers:
         specifier: npm:@typescript/typescript6@6.0.2
         version: '@typescript/typescript6@6.0.2'
       typescript-to-lua:
-        specifier: 1.37.4
-        version: 1.37.4(@typescript/typescript6@6.0.2)
+        specifier: 1.37.5
+        version: 1.37.5(@typescript/typescript6@6.0.2)
 
 packages:
 
@@ -369,8 +369,8 @@ packages:
     resolution: {integrity: sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==}
     engines: {node: '>=6'}
 
-  typescript-to-lua@1.37.4:
-    resolution: {integrity: sha512-H/SlrMldtFKLMVNghrQ1mf5e1v3d5oo6gzYczS4FkiQ/fBr2/5YSAaYu/QC80T7G83+DClscukbO2C7VX+pb6g==}
+  typescript-to-lua@1.37.5:
+    resolution: {integrity: sha512-7Ec9cgreArR/h6aszCgJ3z67e//o6OAQCL86XSoWsTZgDXhUdV7nrk51v1AzRC+yMH5Im944G9NrlzkQlxG4FQ==}
     engines: {node: '>=16.10.0'}
     hasBin: true
     peerDependencies:
@@ -487,7 +487,7 @@ snapshots:
 
   tapable@2.3.0: {}
 
-  typescript-to-lua@1.37.4(@typescript/typescript6@6.0.2):
+  typescript-to-lua@1.37.5(@typescript/typescript6@6.0.2):
     dependencies:
       '@typescript-to-lua/language-extensions': 1.19.0
       enhanced-resolve: 5.8.2
