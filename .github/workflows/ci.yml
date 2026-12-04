@@ -55,9 +55,9 @@ jobs:
         run: |
           lua5.3 -e '
             btn = function() return false end
-            cls = function() end
-            spr = function() end
-            print = function() end
+            btnp = btn
+            local function draw() end
+            cls, rect, circ, spr, print = draw, draw, draw, draw, draw
             dofile("index.lua")
             assert(type(TIC) == "function")
             TIC()
