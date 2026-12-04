@@ -2,17 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "TIC-80: watch",
+      "label": "TSTL: watch",
       "type": "shell",
       "command": "pnpm run dev",
-      "problemMatcher": {
-        "base": "$tsc",
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": "^\\[dev\\] Building index\\.lua$",
-          "endsPattern": "^\\[dev\\] (Wrote index\\.lua|Build failed)$"
-        }
-      },
+      "problemMatcher": "$tsc-watch",
       "isBackground": true,
       "presentation": { "reveal": "never" },
       "group": { "kind": "build", "isDefault": true }

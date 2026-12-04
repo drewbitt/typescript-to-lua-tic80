@@ -52,7 +52,6 @@ module.exports.syncAssets = syncAssets;
 
 if (require.main === module) {
   const root = process.cwd();
-  const cart = process.argv[3] ?? "index.lua";
-  syncAssets(path.resolve(root, cart), path.resolve(root, "assets.lua"));
-  console.log(`Copied TIC-80 metadata and assets from ${cart} to assets.lua.`);
+  syncAssets(path.resolve(root, "index.lua"), path.resolve(root, "assets.lua"));
+  console.log("Copied TIC-80 metadata and assets from index.lua to assets.lua.");
 }

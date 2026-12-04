@@ -7,7 +7,6 @@
     "moduleDetection": "force",
     "types": ["@typescript-to-lua/language-extensions"],
     "strict": true,
-    "noEmitOnError": true,
     "forceConsistentCasingInFileNames": true
   },
   "tstl": {

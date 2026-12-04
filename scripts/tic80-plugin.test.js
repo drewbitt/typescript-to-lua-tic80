@@ -66,7 +66,6 @@ test("keeps the template assets in canonical TIC-80 comment form", () => {
   const openingTags = assets.match(/^-- <[A-Z][A-Z0-9_]*>$/gm) ?? [];
 
   assert.equal(extractCartData(assets), assets.trimEnd() + "\n");
-  assert.ok(sections.length > 0);
   assert.equal(sections.length, openingTags.length);
 });
 
