@@ -4,66 +4,34 @@ Write a [TIC-80](https://tic80.com/) game in TypeScript. [TypeScriptToLua](https
 
 [Use this template](https://github.com/drewbitt/typescript-to-lua-tic80/generate) to create a repository.
 
-## Before you start
-
-- Node.js 22 or newer
-- pnpm 11
-- [TIC-80 Pro](https://github.com/nesbox/TIC-80/wiki/PRO-Version), or a source build made with `BUILD_PRO=On`, to open and save Lua text cartridges
-
-Run `npx get-pnpm` if pnpm isn't installed.
-
 ## Get started
+
+Use Node.js 22 or newer, the pnpm version pinned in `package.json`, and [TIC-80 Pro](https://github.com/nesbox/TIC-80/wiki/PRO-Version) or a source build with `BUILD_PRO=On`.
 
 ```sh
 pnpm install
 pnpm start
 ```
 
-`pnpm start` builds `index.lua` and opens it in TIC-80. If the executable is not named `tic80`, change the `play` script in `package.json`.
+`pnpm start` builds `index.lua` and opens **Cell Run**. Use the arrows to collect five power cells in 15 seconds. Press Z to restart. For a custom TIC-80 executable path, edit the `play` script in `package.json`.
 
-## Project files
+## Develop
 
-| File | Contents |
-| --- | --- |
-| `index.ts` and other `.ts` files | Game code |
-| `assets.lua` | Cartridge metadata, sprites, maps, sound, and music |
-| `index.lua` | Generated cartridge; do not commit it |
+- Write game code in `index.ts` and import modules as needed. Declare TIC-80 callbacks on `globalThis`, as in `globalThis.TIC`.
+- Run `pnpm dev` to rebuild when TypeScript changes, or `pnpm play` to open the current cart.
+- In the TIC-80 console, enter `load assets.lua` to edit sprites, maps, or sound. Save the asset file and run `pnpm build` to include your edits.
 
-TIC-80 expects its callbacks in Lua's global table. Define them with `globalThis`:
+If you edit resources in `index.lua`, pause the watcher, save, then run `pnpm sync-assets`. [TIC-80 text project format](https://github.com/nesbox/TIC-80/wiki/External-Editor)
 
-```ts
-globalThis.TIC = function TIC() {
-	// Runs once per frame.
-};
+## Export a cartridge
+
+```sh
+pnpm build
+tic80 --cli --skip --fs=. --cmd "load index.lua & save game.tic & exit"
 ```
 
-TypeScriptToLua emits this as `_G.TIC`. `tic.d.ts` also declares `BOOT`, `OVR`, `SCN`, `MENU`, and `BDR`.
+The free TIC-80 player can open `game.tic`.
 
-## Editing cartridge resources
+## Checks
 
-Edit cartridge resources in TIC-80. Then:
-
-1. Save the cart in TIC-80.
-2. Run `pnpm sync-assets`.
-3. Commit the updated `assets.lua`.
-
-> [!IMPORTANT]
-> Save and sync before rebuilding or reloading. `pnpm dev` rewrites `index.lua`, so stop it while TIC-80 has unsaved resource edits.
-
-Every build reads cartridge data from `assets.lua`. TIC-80's [cartridge metadata](https://github.com/nesbox/TIC-80/wiki/Cartridge-Metadata) and [external editor](https://github.com/nesbox/TIC-80/wiki/External-Editor) pages document the file format.
-
-## Commands
-
-| Command | Purpose |
-| --- | --- |
-| `pnpm build` | Type-check, bundle the TypeScript modules, and add `assets.lua` to `index.lua` |
-| `pnpm dev` | Rebuild `index.lua` when a TypeScript file changes |
-| `pnpm start` | Build and open the cartridge in TIC-80 |
-| `pnpm play` | Open the existing cartridge without rebuilding |
-| `pnpm sync-assets` | Copy saved metadata and resource comments from `index.lua` to `assets.lua` |
-| `pnpm test` | Test cartridge-data handling and run a complete build |
-| `pnpm typecheck` | Check the project with native TypeScript 7 |
-
-## Why two TypeScript packages?
-
-TypeScriptToLua 1.37.1 uses the TypeScript 6 compiler API. The build keeps Microsoft's TypeScript 6 compatibility package for Lua output and runs native TypeScript 7 as a separate type check.
+`pnpm test` runs the asset tests and builds the cart. TypeScriptToLua uses the TypeScript 6 compiler API. `pnpm typecheck` runs the separate native TypeScript 7 check.

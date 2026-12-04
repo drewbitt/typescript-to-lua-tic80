@@ -63,9 +63,10 @@ test("normalizes Windows line endings when syncing cartridge data", () => {
 test("keeps the template assets in canonical TIC-80 comment form", () => {
   const assets = fs.readFileSync(path.resolve(__dirname, "..", "assets.lua"), "utf8");
   const sections = Array.from(assets.matchAll(/^-- <([A-Z][A-Z0-9_]*)>\n((?:-- \d{3}:[0-9a-f]+\n)+)-- <\/\1>$/gm));
+  const openingTags = assets.match(/^-- <[A-Z][A-Z0-9_]*>$/gm) ?? [];
 
-  assert.equal(extractCartData(assets), assets);
-  assert.equal(sections.length, 5);
+  assert.equal(extractCartData(assets), assets.trimEnd() + "\n");
+  assert.equal(sections.length, openingTags.length);
 });
 
 test("attaches assets to the bundled output using the config directory", t => {

@@ -43,24 +43,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build TypeScript sources
-        run: pnpm run build
+      - name: Test and build
+        run: pnpm test
 
       - name: Install Lua 5.3
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.3
 
-      - name: Check Lua syntax
-        run: lua5.3 -e "assert(loadfile('index.lua'))"
-
       - name: Smoke test generated Lua
         run: |
           lua5.3 -e '
             btn = function() return false end
-            cls = function() end
-            spr = function() end
-            print = function() end
+            btnp = btn
+            local function draw() end
+            cls, rect, circ, spr, print = draw, draw, draw, draw, draw
             dofile("index.lua")
             assert(type(TIC) == "function")
             TIC()
