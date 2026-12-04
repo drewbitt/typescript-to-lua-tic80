@@ -1,6 +1,6 @@
--- title:  game title
+-- title:  Cell Run
 -- author: your name
--- desc:   short description
+-- desc:   Collect five power cells before time runs out.
 -- script: lua
 
 -- <TILES>

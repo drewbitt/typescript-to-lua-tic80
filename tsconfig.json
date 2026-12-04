@@ -11,6 +11,7 @@
   },
   "tstl": {
     "luaTarget": "5.3",
+    "luaLibImport": "require-minimal",
     "luaBundle": "index.lua",
     "luaBundleEntry": "index.ts",
     "luaPlugins": [
