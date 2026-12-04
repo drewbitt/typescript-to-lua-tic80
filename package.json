@@ -4,11 +4,9 @@
   "private": true,
   "description": "Starter template for building TIC-80 Lua games in TypeScript.",
   "scripts": {
-    "build": "pnpm run typecheck && node scripts/compile.js",
-    "dev": "node scripts/dev.mjs",
-    "edit:assets": "node scripts/tic80.js assets",
-    "export": "pnpm run build && node scripts/export.js",
-    "play": "node scripts/tic80.js play",
+    "build": "pnpm run typecheck && tstl",
+    "dev": "tstl --watch",
+    "play": "tic80 --skip --keepcmd --fs=. --cmd \"load index.lua & run\"",
     "sync-assets": "node scripts/tic80-plugin.js --sync",
     "start": "pnpm run build && pnpm run play",
     "test": "node --test && pnpm run build",
@@ -17,8 +15,6 @@
   "devDependencies": {
     "@typescript-to-lua/language-extensions": "1.19.0",
     "@typescript/native": "npm:typescript@7.0.2",
-    "chokidar": "5.0.0",
-    "fflate": "0.8.3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-to-lua": "1.37.5"
   },

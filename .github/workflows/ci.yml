@@ -43,24 +43,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Test assets and build TypeScript
+      - name: Test and build
         run: pnpm test
 
-      - name: Build pinned TIC-80 Pro runtime
-        run: bash scripts/build-tic80-ci.sh "$RUNNER_TEMP/tic80"
-
-      - name: Export and run the binary cartridge
-        env:
-          TIC80_BIN: ${{ runner.temp }}/tic80/build/bin/tic80
-          SDL_VIDEODRIVER: dummy
-          SDL_AUDIODRIVER: dummy
+      - name: Install Lua 5.3
         run: |
-          node scripts/export.js
-          "$RUNNER_TEMP/tic80/build/bin/smoke-cart" dist/*.tic
+          sudo apt-get update
+          sudo apt-get install -y lua5.3
 
-      - name: Upload cartridge
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: tic80-cartridge
-          path: dist/*.tic
-          if-no-files-found: error
+      - name: Smoke test generated Lua
+        run: |
+          lua5.3 -e '
+            btn = function() return false end
+            cls = function() end
+            spr = function() end
+            print = function() end
+            dofile("index.lua")
+            assert(type(TIC) == "function")
+            TIC()
+          '
