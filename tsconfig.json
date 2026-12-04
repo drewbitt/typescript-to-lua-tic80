@@ -7,10 +7,12 @@
     "moduleDetection": "force",
     "types": ["@typescript-to-lua/language-extensions"],
     "strict": true,
+    "noEmitOnError": true,
     "forceConsistentCasingInFileNames": true
   },
   "tstl": {
     "luaTarget": "5.3",
+    "luaLibImport": "require-minimal",
     "luaBundle": "index.lua",
     "luaBundleEntry": "index.ts",
     "luaPlugins": [

@@ -1,16 +1,49 @@
-let t = 0;
-let x = 96;
-let y = 24;
+import { Run } from "./game/run";
+import { drawRun, drawTitle } from "./game/view";
 
-globalThis.TIC = function TIC() {
-	if (btn(0)) y--;
-	if (btn(1)) y++;
-	if (btn(2)) x--;
-	if (btn(3)) x++;
-	cls(13);
-	spr(1 + floorDivision(t % 60, 30) * 2, x, y, 14, 3, 0, 0, 2, 2);
-	print("HELLO WORLD!", 84, 84);
-	t++;
+let run: Run | undefined;
+let best = 0;
+let clock = 0;
+
+globalThis.BOOT = function BOOT() {
+  best = pmem(0);
 };
 
-declare const floorDivision: LuaFloorDivision<number, number, number>;
+globalThis.TIC = function TIC() {
+  clock++;
+  const action = btnp(4);
+  const back = btnp(5);
+
+  if (!run) {
+    if (action) {
+      run = new Run();
+      sfx(2, "C-5", 20, 1, 9);
+    } else {
+      drawTitle(clock, best);
+      return;
+    }
+  } else if (run.phase === "failed" || run.phase === "complete") {
+    if (action) run = new Run();
+    else if (back) run = undefined;
+  } else if (run.phase === "paused") {
+    if (back || action) run.phase = "playing";
+  } else if (run.phase === "relay") {
+    run.relayFrames--;
+    if (run.relayFrames <= 0 || action) run.nextSector();
+  } else if (back) {
+    run.phase = "paused";
+  } else {
+    run.tick(
+      Number(btn(3)) - Number(btn(2)),
+      Number(btn(1)) - Number(btn(0)),
+      action,
+    );
+    if (run.score > best && run.hasEnded()) {
+      best = run.score;
+      pmem(0, best);
+    }
+  }
+
+  if (run) drawRun(run, clock, best);
+  else drawTitle(clock, best);
+};

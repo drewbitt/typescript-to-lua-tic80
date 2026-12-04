@@ -257,7 +257,7 @@ declare function mset(x: number, y: number, tileId: number): void
  * Returns the mouse coordinates and a boolean value for the state of each mouse button, with true indicating that a button is pressed.
  * @returns [x, y, left, middle, right, scrollx, scrolly]
  */
-declare function mouse(): [
+declare function mouse(): LuaMultiReturn<[
   number,
   number,
   boolean,
@@ -265,7 +265,7 @@ declare function mouse(): [
   boolean,
   number,
   number
-]
+]>
 
 /**
  * Starts playing a track created in the Music Editor. Call without arguments to stop the music.
@@ -635,8 +635,8 @@ declare function textri(
 ): void
 
 /**
- * Switch the VRAM bank. More information: https://github.com/nesbox/TIC-80/wiki/vbank
+ * Returns the active VRAM bank, then optionally switches to the given bank.
  *
- * @param bank the vram bank id to switch to
+ * @param bank the VRAM bank ID to switch to
  */
-declare function vbank(bank: 0 | 1): void
+declare function vbank(bank?: 0 | 1): 0 | 1
