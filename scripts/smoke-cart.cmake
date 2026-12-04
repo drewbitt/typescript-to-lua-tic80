@@ -1,0 +1,5 @@
+add_executable(smoke-cart "${CMAKE_CURRENT_LIST_DIR}/smoke-cart.c")
+target_compile_features(smoke-cart PRIVATE c_std_11)
+target_include_directories(smoke-cart PRIVATE "${PROJECT_SOURCE_DIR}/include")
+target_link_libraries(smoke-cart PRIVATE tic80core)
+set_target_properties(smoke-cart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
