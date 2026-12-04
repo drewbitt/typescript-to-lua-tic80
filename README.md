@@ -13,7 +13,7 @@ pnpm install
 pnpm start
 ```
 
-`pnpm start` builds `index.lua` and opens it in TIC-80. Use the arrow keys to move the sprite. For a custom TIC-80 executable path, edit the `play` script in `package.json`.
+`pnpm start` builds `index.lua` and opens **Cell Run**. Use the arrows to collect five power cells in 15 seconds. Press Z to restart. For a custom TIC-80 executable path, edit the `play` script in `package.json`.
 
 ## Develop
 
